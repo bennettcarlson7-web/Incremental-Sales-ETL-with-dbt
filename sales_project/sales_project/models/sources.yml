@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw operational sales data loaded before dbt transformations.
+    schema: raw
+    tables:
+      - name: sales_raw
+        description: Append-oriented source table containing sales transactions.
+        loaded_at_field: created_at
+        columns:
+          - name: order_id
+            tests:
+              - not_null
+              - unique
+          - name: order_date
+            tests:
+              - not_null
+          - name: customer_id
+            tests:
+              - not_null
+          - name: product_id
+            tests:
+              - not_null
+          - name: quantity
+            tests:
+              - not_null
+          - name: price
+            tests:
+              - not_null
+          - name: created_at
+            tests:
+              - not_null

@@ -1,0 +1,19 @@
+name: sales_project
+version: '1.0.0'
+config-version: 2
+
+profile: sales_project
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  sales_project:
+    staging:
+      +schema: staging
+      +materialized: incremental
+    marts:
+      +schema: marts
+      +materialized: table

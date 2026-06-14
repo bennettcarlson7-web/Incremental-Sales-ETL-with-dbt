@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: sales_summary
+    description: Daily sales aggregates generated from the incremental staging model.
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+          - unique
+      - name: order_count
+        tests:
+          - not_null
+          - positive_number
+      - name: unique_customers
+        tests:
+          - not_null
+          - positive_number
+      - name: units_sold
+        tests:
+          - not_null
+          - positive_number
+      - name: total_revenue
+        tests:
+          - not_null
+          - non_negative_number
